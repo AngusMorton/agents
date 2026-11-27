@@ -21,12 +21,9 @@ Step 5 proves each outcome, and step 7 judges bot findings against them.
 
 ## 2. Load the skills that fit
 
-Load `engineering-principles` and apply every section that matches the task. Then load the skills that fit:
+Load `engineering-principles` and apply every section that matches the task. For a bug, also use `fix-issue`. Don't use it for features or config changes.
 
-- For a bug, use `fix-issue`. Don't use it for features or config changes.
-- For a change to shared code, dependencies, or a data contract, use `blast-radius`.
-
-Before you change any code, run the `how` skill on each subsystem the change touches. Reading the file you plan to edit is not the same as knowing how its subsystem works. If the change moves ownership or layering, or changes defensive or odd-looking code, also run the `why` skill on that code. Scope `why` to source control and the error tracker unless the user asks for more.
+Before you change any code, run the `how` skill on each subsystem the change touches, and wait for its answer. Reading the code yourself doesn't replace it. If the change moves ownership or layering, or changes defensive or odd-looking code, also run the `why` skill on that code. Scope `why` to source control and the error tracker unless the user asks for more.
 
 If you hand the change to a subagent, tell it to run `how` the same way before it edits anything.
 
@@ -34,16 +31,18 @@ If you hand the change to a subagent, tell it to run `how` the same way before i
 
 Make the smallest change that meets the goal, with focused tests, then run the `simplify` skill on your diff to identify opportunities for simplification and code clean up.
 
+Run the `blast-radius` skill on the diff, however small.
+
 Run the repo's format, lint, type-check, test, and build commands until they pass.
 
 ## 4. Review Loop
 
 1. Check the diff against our `engineering-principles`.
-2. Request a code review by delegating to Codex 6.2 Sol through T3 Code, or `/code-review` if 6.2 Sol is unavailable.
+2. Request a code review from a different model than the one that wrote the code. In T3 Code, delegate to Codex 6.2 Sol. If no other model is available, run `/code-review`.
 
-Check each finding against the code before you fix it. Don't fix issues raised unless you can prove/reproduce the issue.
+Fix a finding only when you can reproduce it. Dismiss one only with evidence: the code or output that disproves it, or the same problem on the base branch.
 
-Repeat this step at most 3 times until the code review agent approves the change. 
+Repeat until the reviewer approves, at most 3 rounds. If two rounds find bugs in the same mechanism, stop patching it and redesign it or ask the user.
 
 ## 5. Prove it works
 
@@ -55,6 +54,8 @@ Match the evidence to the change:
 - Bug: the repro output before and after the fix.
 - Performance: before and after measurements, with the run count and spread.
 - Analytics or data: the real event payload or query result.
+
+Prove the head commit and name it in the PR. Compare every number you measured before and after, and explain or fix any difference you didn't intend.
 
 If you can't reach an environment where the change runs, ask the user for one. If an outcome stays unproven, say so in one line in the PR, and in full in the hand-back. Don't describe it as tested.
 
@@ -77,3 +78,8 @@ Don't merge. Fetch the base branch, then check the PR's checks, reviews, and mer
 - How you proved each outcome, and any outcome you couldn't prove.
 - What `/simplify` and the Review Loop changed, and the findings you dismissed and why.
 - The decisions you made without asking the user, and each place the change differs from what the user asked. These go here and never in the PR description.
+- Every claim in this reply or the PR that you didn't verify on the head commit.
+
+## After the hand-back
+
+Any change after the hand-back, including a conflict fix, goes back through steps 3 to 5 and ends with a new step 8 reply.
