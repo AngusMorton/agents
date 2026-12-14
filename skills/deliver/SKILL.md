@@ -31,6 +31,8 @@ If you hand the change to a subagent, tell it to run `how` the same way before i
 
 Make the smallest change that meets the goal, with focused tests, then run the `simplify` skill on your diff to identify opportunities for simplification and code clean up.
 
+Then run the `no-comments` skill on your diff.
+
 Run the `blast-radius` skill on the diff, however small.
 
 Run the repo's format, lint, type-check, test, and build commands until they pass.
@@ -77,6 +79,7 @@ Don't merge. Fetch the base branch, then check the PR's checks, reviews, and mer
   - **Blocked.** Say what blocks the PR, what you tried, and what you need.
 - How you proved each outcome, and any outcome you couldn't prove.
 - What `/simplify` and the Review Loop changed, and the findings you dismissed and why.
+- Each comment that the diff still adds, and the outside constraint it states.
 - The decisions you made without asking the user, and each place the change differs from what the user asked. These go here and never in the PR description.
 - Every claim in this reply or the PR that you didn't verify on the head commit.
 

@@ -8,7 +8,8 @@
 * Don't be scared to propose bold ideas if they can meaningfully benefit our work.
 * Be careful with destructive actions that are not explicitly requested by the user.
 * Test are good! Endless smoke tests, "regression tests" for feature deletions, etc, are much less good. Tests should be focused, not slop.
-* Comments are a great way to communicate non-obvious requirements or behaviors. A comment says how to use something or why it's this way. Never what the next line does, what changed (that goes in the commit message), or a defence of code you could reshape instead.
+* Don't write comments. Say it in code: a name, a type, a smaller function, or a test. Put the why and the history in the commit message. The one exception, a constraint from outside our code, is in the `engineering-principles` skill.
+* Treat an existing comment as a claim, not a fact. Check it against the code before you rely on it.
 
 ## Subagents
 * Use Opus 5.5 by default.

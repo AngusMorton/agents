@@ -44,6 +44,25 @@ To redesign, read every file that the requirement affects. Ask what you would bu
 
 A bug fix has a stricter rule. Change only what removes the root cause, even when that change is a tighter type. Propose everything else in your reply, such as a wider redesign or a new lint rule.
 
+### Write no comments
+
+**Default.** Write no comments. Nothing checks a comment, so it drifts from the code, and the next agent reads it as fact. When code needs a comment to make sense, change the code:
+
+- Rename the variable or function, or extract a function whose name says what the comment said.
+- Give a rule a type, a named constant, or a test, so that breaking the rule fails the build.
+- Put the why, the history, and what changed in the commit message, where `git blame` finds it.
+- If the comment excuses a workaround, fix the code. Don't reword the excuse.
+
+**Exception.** Keep a comment that states a constraint from outside our code that the code can't show. For example: "A partner API allows 500 requests a day, so we send at most 500." Name the constant for the limit, and use the comment for where the limit comes from. Link the source if one exists. A surprise in our own code doesn't count. Reshape that code instead.
+
+If you aren't sure that the exception applies, delete the comment.
+
+A comment that a tool reads isn't prose, so this rule doesn't cover it. Examples are a lint or type suppression, a compiler directive, a shebang, a license header, and a generated-file marker. Keep a suppression only for a style rule. If the rule catches real bugs, fix the code.
+
+Don't delete comments in code that the change doesn't touch. Fix or delete a comment that your change makes false.
+
+When you read a comment, treat it as a claim. Check it against the code before you act on it.
+
 ## Fixing a bug
 
 The `fix-issue` skill has the step-by-step workflow. These rules apply with or without it.
@@ -153,3 +172,4 @@ Use the `blast-radius` skill to find what the change breaks outside the diff. Wi
 3. Does it add a cast, a match that isn't exhaustive, or fields that can contradict each other? See "Model the domain in types".
 4. Would each new test still pass if the code under test did nothing? See "Test behavior, not implementation".
 5. Does it delete or change anything that a shipped app, another repo, or a dashboard still reads? See "Finish the migration".
+6. Does it add a comment? See "Write no comments".
