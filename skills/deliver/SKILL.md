@@ -40,7 +40,7 @@ Run the repo's format, lint, type-check, test, and build commands until they pas
 ## 4. Review Loop
 
 1. Check the diff against our `engineering-principles`.
-2. Request a code review from a different model than the one that wrote the code. In T3 Code, delegate to Codex 6.2 Sol. If no other model is available, run `/code-review`.
+2. Request a code review from a different model than the one that wrote the code. In T3 Code, delegate to Codex 6.2 Sol. If Codex is unavailable fall back to `/code-review`.
 
 Fix a finding only when you can reproduce it. Dismiss one only with evidence: the code or output that disproves it, or the same problem on the base branch.
 
