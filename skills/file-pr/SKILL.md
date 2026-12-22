@@ -142,7 +142,7 @@ GOOD
 
 ## Open the PR
 
-Open a draft PR and request a review from Copilot.
+Open a draft PR and request a review from Copilot (`gh pr edit <pr-number> --repo <repo> --add-reviewer @copilot`).
 
 If the branch has a failing-test commit followed by its fix, open the PR with only the failing-test commit. Push the fix after CI shows it red, as [Show red, then green](../engineering-principles/SKILL.md#show-red-then-green) describes. Request the reviews only after the fix is pushed, so the bots review the whole change.
 

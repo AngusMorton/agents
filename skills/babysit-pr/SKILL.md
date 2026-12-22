@@ -21,7 +21,7 @@ Fix real findings and CI failures, distinguish repository failures from infrastr
 If a review bot leaves feedback you believe is not worth addressing, reply and resolve the comment. Format comments left on the user's behalf like this example, with the model ID as plain text. Use your own model ID and the GitHub username of the user you're acting for:
 
 ```md
-**claude-opus-5-5 responding on behalf of AngusMorton**
+**<model ID> responding on behalf of AngusMorton**
 
 Fixed in 1b7302f31. `save` and `remove` now return false when the write fails.
 ```

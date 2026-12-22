@@ -7,7 +7,7 @@ description: "Use when the user asks for it, or when another skill such as deliv
 
 Investigate the motivation and intent behind code. The companion `how` skill answers what the code does and how it works. `why` answers what forces led to its shape.
 
-Investigators are Sonnet 5.5 subagents. The synthesizer is an Opus 5.5 subagent. Neither writes files, commits, or changes external state. Both need MCP access, so don't use a read-only mode that strips it. If you can't spawn subagents, for example because you are one, search each source yourself and then write the synthesis with the same prompts.
+Investigators are Sonnet subagents. The synthesizer is an Opus subagent. Neither writes files, commits, or changes external state. Both need MCP access, so don't use a read-only mode that strips it. If you can't spawn subagents, for example because you are one, search each source yourself and then write the synthesis with the same prompts.
 
 ## Operating Posture
 

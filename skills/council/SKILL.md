@@ -1,16 +1,11 @@
 ---
 name: council
-description: Asks Claude Fable 5.2 and GPT Astra 6.2 in parallel for a review or a second opinion, and repeats until both members score the work at or above a pass mark, for at most three rounds. Use when the user says "council". Takes an optional pass mark out of 10, as in "/council 9".
+description: Asks Opus and Astra in parallel for a review or a second opinion, and repeats until both members score the work at or above a pass mark, for at most three rounds. Use when the user says "council". Takes an optional pass mark out of 10, as in "/council 9".
 ---
 
 # Council
 
-The council has two members. Run both at high reasoning effort:
-
-| Member | Provider | Model ID |
-| --- | --- | --- |
-| Fable 5.2 | Claude | `claude-fable-5-2` |
-| Astra 6.2 | Codex | `gpt-6.2-astra` |
+Use Opus and Astra at high reasoning effort.
 
 In T3 Code, confirm both models with `orchestrator_capabilities`, then start one `delegate_task` per member in parallel. In other harnesses, use the harness's subagent tools. If a member is unavailable, tell the user. Don't substitute another model.
 
@@ -61,8 +56,8 @@ Pass mark: 9/10. Passed in round 2.
 
 | Member | Round 1 | Round 2 |
 | --- | --- | --- |
-| Fable 5.2 | 7/10 | 9/10 |
-| Astra 6.2 | 8/10 | 9/10 |
+| Opus | 7/10 | 9/10 |
+| Astra | 8/10 | 9/10 |
 ```
 
 Add a column for each round you ran. If the council did not pass, write `Not passed after round 3.` If a member gives no score, write `no score`. If there is no PR, put the table in the reply.
