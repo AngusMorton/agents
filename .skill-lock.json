@@ -1,15 +1,6 @@
 {
   "version": 3,
   "skills": {
-    "gh-stack": {
-      "source": "github/gh-stack",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/github/gh-stack.git",
-      "skillPath": "skills/gh-stack/SKILL.md",
-      "skillFolderHash": "6bfe555e89a6b264e09d5ece7c4040226458c8e5",
-      "installedAt": "2026-09-21T05:24:29Z",
-      "updatedAt": "2026-09-21T05:25:04Z"
-    },
     "writing-for-agents": {
       "source": "mattpocock/skills",
       "sourceType": "github",
